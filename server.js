@@ -14,8 +14,11 @@ const mongoUri = process.env.MONGODB_URI || process.env.DB_NAME;
 const client = mongoUri ? new MongoClient(mongoUri) : null;
 let database;
 
-const allowedOrigins = (process.env.FRONTEND_URL || "http://localhost:5173")
-  .split(",")
+const allowedOrigins = [
+  process.env.FRONTEND_URL || "http://localhost:5173",
+  process.env.FRONTEND_PREVIEW_URL || "",
+]
+  .flatMap((origins) => origins.split(","))
   .map((origin) => origin.trim())
   .filter(Boolean);
 
