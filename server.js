@@ -14,7 +14,12 @@ const mongoUri = process.env.MONGODB_URI || process.env.DB_NAME;
 const client = mongoUri ? new MongoClient(mongoUri) : null;
 let database;
 
-app.use(cors({ origin: process.env.FRONTEND_URL || "http://localhost:5173" }));
+const allowedOrigins = (process.env.FRONTEND_URL || "http://localhost:5173")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json({ limit: "1mb" }));
 
 function getDatabase() {
