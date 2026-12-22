@@ -22,7 +22,16 @@ const allowedOrigins = [
   .map((origin) => origin.trim())
   .filter(Boolean);
 
-app.use(cors({ origin: allowedOrigins }));
+const isNetlifyDeployPreview = /^https:\/\/deploy-preview-\d+--medicare-ai-frontend\.netlify\.app$/;
+
+app.use(cors({
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.includes(origin) || isNetlifyDeployPreview.test(origin)) {
+      return callback(null, true);
+    }
+    return callback(null, false);
+  },
+}));
 app.use(express.json({ limit: "1mb" }));
 
 function getDatabase() {
